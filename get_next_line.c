@@ -6,7 +6,7 @@
 /*   By: nmoujahi <nmoujahi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:22:59 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/08 14:32:30 by nmoujahi         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:48:39 by nmoujahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ char	*extract_line(char *stash)
 	return (ft_substr(stash, 0, i));
 }
 
-char	*update_stash(char *stash)
+char	*update_stash(char *stash, char **line)
 {
 	char	*new_stash;
 	int		i;
@@ -74,6 +74,12 @@ char	*update_stash(char *stash)
 		return (NULL);
 	}
 	new_stash = ft_strdup(stash + i + 1);
+	if (new_stash == NULL)
+	{
+		free(*line);
+		*line = NULL;
+		return (NULL);
+	}
 	free(stash);
 	return (new_stash);
 }
@@ -93,6 +99,12 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	line = extract_line(stash);
-	stash = update_stash(stash);
+	if (!line)
+	{
+		free(stash);
+		stash = NULL;
+		return (NULL);
+	}
+	stash = update_stash(stash, &line);
 	return (line);
 }
