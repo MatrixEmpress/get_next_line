@@ -42,7 +42,7 @@ char	*read_and_save(int fd, char *stash)
 		free(stash);
 		stash = tmp;
 		if (!stash)
-			return (buffer, stash);
+			return (free_and_return(buffer, stash));
 	}
 	free(buffer);
 	return (stash);
