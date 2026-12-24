@@ -6,7 +6,7 @@
 /*   By: nmoujahi <nmoujahi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:22:59 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/18 12:48:39 by nmoujahi         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:46:40 by nmoujahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ char	*read_and_save(int fd, char *stash)
 	char	*tmp;
 	int		bytes;
 
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
 	bytes = 1;
