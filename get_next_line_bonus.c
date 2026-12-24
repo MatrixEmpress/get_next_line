@@ -6,7 +6,7 @@
 /*   By: nmoujahi <nmoujahi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:05:47 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/18 12:51:45 by nmoujahi         ###   ########.fr       */
+/*   Updated: 2026/12/24 16:23:45 by nmoujahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,11 @@ char	*free_and_return(char *buffer, char *stash)
 
 char	*read_and_save(int fd, char *stash)
 {
-	char	*buffer;
-	char	*tmp;
-	int		bytes;
+	char		*buffer;
+	char		*tmp;
+	ssize_t		bytes;
 
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
 	bytes = 1;
@@ -50,7 +50,7 @@ char	*read_and_save(int fd, char *stash)
 
 char	*extract_line(char *stash)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (stash[i] && stash[i] != '\n')
@@ -62,8 +62,8 @@ char	*extract_line(char *stash)
 
 char	*update_stash(char *stash, char **line)
 {
-	char	*new_stash;
-	int		i;
+	char		*new_stash;
+	size_t		i;
 
 	i = 0;
 	while (stash[i] && stash[i] != '\n')
